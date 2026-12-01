@@ -1,0 +1,4 @@
+# Exactly one source and one destination per line.
+admin@example.com primary@example.net
+hello@example.com primary@example.net
+postmaster@example.com primary@example.net

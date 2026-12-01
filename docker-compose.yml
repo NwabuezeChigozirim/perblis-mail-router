@@ -1,0 +1,46 @@
+services:
+  postfix:
+    build: .
+    restart: unless-stopped
+    hostname: ${SMTP_HOSTNAME:?Set SMTP_HOSTNAME}
+    environment:
+      ROLE: postfix
+      SMTP_HOSTNAME: ${SMTP_HOSTNAME:?Set SMTP_HOSTNAME}
+      SRS_DOMAIN: ${SRS_DOMAIN:?Set SRS_DOMAIN}
+      FORWARD_DOMAINS: ${FORWARD_DOMAINS:?Set FORWARD_DOMAINS}
+    ports:
+      - "${SMTP_BIND_ADDRESS:-0.0.0.0}:${SMTP_PORT:-25}:25"
+    volumes:
+      - queue:/var/spool/postfix
+      - ./config:/etc/mail-router:ro
+    depends_on:
+      - postsrsd
+    cpus: 0.50
+    mem_limit: 256m
+    pids_limit: 100
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+  postsrsd:
+    build: .
+    restart: unless-stopped
+    environment:
+      ROLE: postsrsd
+      SRS_DOMAIN: ${SRS_DOMAIN:?Set SRS_DOMAIN}
+    secrets:
+      - srs_secret
+    cpus: 0.25
+    mem_limit: 64m
+    pids_limit: 50
+    logging:
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: "3"
+volumes:
+  queue:
+secrets:
+  srs_secret:
+    file: ${SRS_SECRET_FILE:?Set SRS_SECRET_FILE}
