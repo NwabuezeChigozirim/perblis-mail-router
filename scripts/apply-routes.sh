@@ -23,7 +23,7 @@ BEGIN {
 }
 END { if (!count) { print "At least one route is required" > "/dev/stderr"; exit 1 } }
 ' /etc/mail-router/routes > /etc/postfix/routes.new
-postmap hash:/etc/postfix/routes.new
+postmap lmdb:/etc/postfix/routes.new
 mv /etc/postfix/routes.new /etc/postfix/routes
-mv /etc/postfix/routes.new.db /etc/postfix/routes.db
+mv /etc/postfix/routes.new.lmdb /etc/postfix/routes.lmdb
 if [ -f /var/spool/postfix/pid/master.pid ]; then postfix reload; fi

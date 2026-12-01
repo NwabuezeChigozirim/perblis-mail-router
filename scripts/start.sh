@@ -21,7 +21,7 @@ unprivileged-user = "nobody"
 chroot-dir = "/var/lib/postsrsd"
 syslog = off
 CONFIG
-    exec postsrsd -c /etc/postsrsd.conf
+    exec postsrsd -C /etc/postsrsd.conf
 fi
 
 [ "${ROLE:-}" = postfix ] || { echo 'Invalid ROLE' >&2; exit 1; }
@@ -43,7 +43,7 @@ inet_interfaces = all
 inet_protocols = all
 mynetworks = 127.0.0.0/8 [::1]/128
 virtual_alias_domains = $FORWARD_DOMAINS
-virtual_alias_maps = hash:/etc/postfix/routes
+virtual_alias_maps = lmdb:/etc/postfix/routes
 relay_domains = $SRS_DOMAIN
 relay_recipient_maps = socketmap:inet:postsrsd:10003:reverse
 smtpd_relay_restrictions = reject_unauth_destination
