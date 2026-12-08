@@ -4,7 +4,7 @@ This is a record of development tests, not a guarantee of future delivery. Repea
 
 ## Observed
 
-- Docker Compose configuration and image build succeeded. The temporary Coolify service published SMTP directly on IPv4 TCP 25 with CPU and memory limits.
+- A fresh clone from the public repository built successfully using Docker Compose (with cached image layers). A separate loopback-only deployment accepted a configured recipient and rejected an unknown recipient and an unrelated relay destination. The temporary Coolify service published SMTP directly on IPv4 TCP 25 with CPU and memory limits.
 - A message from an external email account reached Gmail through the test-domain MX; the operator confirmed its attachment arrived. Gmail accepted a direct test addressed to the intended production identity. The live production MX was not changed.
 - Isolated SMTP checks rejected an unknown recipient, a relay attempt and a forged SRS address. A valid SRS address reversed successfully, including a long sender address after restarts and container recreation. This does not establish end-to-end bounce delivery over the public Internet.
 - An isolated test with PostSRSd stopped returned an SMTP 451 temporary rejection. A synthetic permanent delivery failure generated a bounce, and a synthetic incoming SRS bounce was delivered to the original sender through a local sink. These were isolated tests, not public Internet bounce delivery.
