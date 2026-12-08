@@ -31,8 +31,8 @@ for domain in ${FORWARD_DOMAINS:-}; do
     [ "$domain" != "$SRS_DOMAIN" ] || { echo 'SRS domain must be separate' >&2; exit 1; }
 done
 [ -n "${FORWARD_DOMAINS:-}" ] || { echo 'Missing FORWARD_DOMAINS' >&2; exit 1; }
-test -s /etc/mail-router/tls/fullchain.pem
-test -s /etc/mail-router/tls/privkey.pem
+test -s /run/mail-router-tls/fullchain.pem
+test -s /run/mail-router-tls/privkey.pem
 
 cat > /etc/postfix/main.cf <<CONFIG
 compatibility_level = 3.6
@@ -53,8 +53,8 @@ sender_canonical_classes = envelope_sender
 recipient_canonical_maps = socketmap:inet:postsrsd:10003:reverse
 recipient_canonical_classes = envelope_recipient
 smtpd_tls_security_level = may
-smtpd_tls_cert_file = /etc/mail-router/tls/fullchain.pem
-smtpd_tls_key_file = /etc/mail-router/tls/privkey.pem
+smtpd_tls_cert_file = /run/mail-router-tls/fullchain.pem
+smtpd_tls_key_file = /run/mail-router-tls/privkey.pem
 smtp_tls_security_level = may
 smtp_tls_CAfile = /etc/ssl/certs/ca-certificates.crt
 message_size_limit = 26214400

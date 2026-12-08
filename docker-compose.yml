@@ -12,7 +12,9 @@ services:
       - "${SMTP_BIND_ADDRESS:-0.0.0.0}:${SMTP_PORT:-25}:25"
     volumes:
       - queue:/var/spool/postfix
-      - ./config:/etc/mail-router:ro
+      - ${ROUTER_CONFIG_DIR:-./config}:/etc/mail-router:ro
+      - ${TLS_CERT_FILE:-./config/tls/fullchain.pem}:/run/mail-router-tls/fullchain.pem:ro
+      - ${TLS_KEY_FILE:-./config/tls/privkey.pem}:/run/mail-router-tls/privkey.pem:ro
     depends_on:
       - postsrsd
     cpus: 0.50
