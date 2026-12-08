@@ -12,10 +12,14 @@ valid_domain "${SRS_DOMAIN:-}" || { echo 'Invalid SRS_DOMAIN' >&2; exit 1; }
 
 if [ "${ROLE:-}" = postsrsd ]; then
     test -s /run/secrets/srs_secret || { echo 'Missing SRS secret' >&2; exit 1; }
+    chown nobody:nobody /var/lib/postsrsd
+    chmod 700 /var/lib/postsrsd
     cat > /etc/postsrsd.conf <<CONFIG
 srs-domain = "$SRS_DOMAIN"
 domains = { "$SRS_DOMAIN" }
 socketmap = inet:0.0.0.0:10003
+original-envelope = database
+envelope-database = "sqlite:./senders.db"
 secrets-file = "/run/secrets/srs_secret"
 unprivileged-user = "nobody"
 chroot-dir = "/var/lib/postsrsd"

@@ -9,7 +9,7 @@ Prerequisites are Docker with Compose, TCP port 25 available in both directions,
 3. Set `TLS_CERT_FILE` and `TLS_KEY_FILE` to a certificate and private key for the SMTP hostname. Store the key in the host secrets home and restrict access to administrators. Set `ROUTER_CONFIG_DIR` to the directory containing the private routes file. Arrange certificate renewal and a Postfix reload.
 4. Generate a long random SRS secret in a protected file, set `SRS_SECRET_FILE` to that file, and back it up securely. On a Steward-managed VPS use `steward secret add` and the secrets home. Never place secrets in Git or logs.
 5. Run `docker compose config`, build the image, and start the stack within the host's required resource limits. On a Steward host run builds and test suites through `steward run`. Declare the public port under the host's exposure policy before starting a public listener.
-6. Configure DNS following [DNS configuration](dns-configuration.md), then run the checks below against a test domain. In Coolify use a Compose deployment, persist the queue volume, provide the configuration and secret files on the deployment server, and publish TCP 25 directly. Verify the actual mount paths and port mapping after deployment.
+6. Configure DNS following [DNS configuration](dns-configuration.md), then run the checks below against a test domain. In Coolify use a Compose deployment, persist both the queue and SRS state volumes, provide the configuration and secret files on the deployment server, and publish TCP 25 directly. Verify the actual mount paths and port mapping after deployment.
 
 ## Required acceptance tests
 
