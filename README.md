@@ -1,10 +1,10 @@
 # Perblis Mail Router
 
-**Development status: unverified prototype. Do not deploy or direct production mail here until the tests below pass.**
+**Development status: early production deployment. Some acceptance checks and operational risks remain; see [validation status](docs/validation.md).**
 
 Postfix receives messages for configured addresses, expands virtual aliases, and delivers to their destinations. PostSRSd rewrites the SMTP envelope sender and verifies bounce addresses. Postfix's queue and PostSRSd's sender-rewrite database are persisted in Docker volumes. There are no user mailboxes. Existing message content and From headers are not intentionally modified.
 
-This repository is designed for Docker Compose and Coolify, with direct TCP port 25. See [deployment](docs/deployment.md), [DNS](docs/dns-configuration.md), and [operations and migration](docs/operations.md).
+This repository is designed for Docker Compose and Coolify, with direct TCP port 25. See [deployment](docs/deployment.md), [DNS](docs/dns-configuration.md), and [operations and migration](docs/operations.md), and [troubleshooting](docs/troubleshooting.md).
 
 The runtime image contains Alpine, Postfix and PostSRSd. Configuration and secrets are separate from the image. Supported addresses and destinations use simple `localpart@domain` syntax, one route per line. Catch-all routes and destinations in locally served domains are rejected to reduce loops.
 
