@@ -1,0 +1,22 @@
+# Validation status
+
+This is a record of development tests, not a guarantee of future delivery. Repeat the checks in the deployment guide for each installation and before a production cutover.
+
+## Observed
+
+- Docker Compose configuration and image build succeeded. The temporary Coolify service published SMTP directly on IPv4 TCP 25 with CPU and memory limits.
+- A message from an external email account reached Gmail through the test-domain MX; the operator confirmed its attachment arrived. Gmail accepted a direct test addressed to the intended production identity. The live production MX was not changed.
+- Isolated SMTP checks rejected an unknown recipient, a relay attempt and a forged SRS address. A valid SRS address reversed successfully, including a long sender address after restarts and container recreation. This does not establish end-to-end bounce delivery over the public Internet.
+- An isolated HTML message and attachment reached a local sink. A synthetic queued message survived recreation and restart, and a deferred delivery was retried.
+- The test SMTP hostname presented a publicly trusted certificate. A host-specific timer checks for certificate updates; an actual certificate renewal and its propagation have not yet been observed.
+- The test deployment was using roughly 11 MiB of memory in total when idle. Actual resource use varies with traffic and queue size.
+
+## Still required
+
+- Send and receive real verification and password-reset messages, inspect Gmail authentication results and confirm sender identity and message content for varied senders.
+- Test real end-to-end SRS bounce handling and a permanent delivery failure. Confirm behavior when PostSRSd is unavailable.
+- Verify delivery and network access from an independent external host, complete IP reputation checks, and confirm DNS and reverse DNS propagation. IPv6 delivery is not verified; the test service publishes IPv4 only.
+- Verify a future certificate renewal end to end and make the live deployment reproducible from the repository. The current Coolify test deployment uses locally built images and temporary settings; it is not the final production deployment.
+- Before changing production MX records, record the then-current DNS settings, obtain explicit operator approval and prepare a rollback. Verify delivery after cutover and keep the previous service available during DNS caching.
+
+Google recommends preserving DKIM, handling SPF appropriately and considering forwarding authentication and abuse controls. SRS alone cannot guarantee successful forwarding or DMARC alignment. This implementation does not add ARC or spam filtering; monitor actual delivery and revisit these choices if results warrant it.
