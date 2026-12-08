@@ -26,4 +26,4 @@ END { if (!count) { print "At least one route is required" > "/dev/stderr"; exit
 postmap lmdb:/etc/postfix/routes.new
 mv /etc/postfix/routes.new /etc/postfix/routes
 mv /etc/postfix/routes.new.lmdb /etc/postfix/routes.lmdb
-if [ -f /var/spool/postfix/pid/master.pid ]; then postfix reload; fi
+if postfix status >/dev/null 2>&1; then postfix reload; fi

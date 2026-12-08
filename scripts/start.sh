@@ -69,5 +69,6 @@ if ! grep -q '^postlog[[:space:]]' /etc/postfix/master.cf; then
     echo 'postlog unix-dgram n - n - 1 postlogd' >> /etc/postfix/master.cf
 fi
 /usr/local/lib/mail-router/apply-routes.sh
+newaliases
 postfix check
 exec postfix start-fg
